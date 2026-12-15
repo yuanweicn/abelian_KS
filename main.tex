@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=25mm,vmargin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{tabularx}
+\usepackage{longtable}
+
+\usepackage{geometry} 
+\geometry{margin=1.3in}
+\usepackage{tikz}
+
+\usepackage{pxfonts}
+\usepackage{euscript}
+\usepackage{bbold,bbm}
+\usepackage{comment}
+
+
+\usepackage{microtype}
+\usepackage{needspace}
+\clubpenalty=9000
+\widowpenalty=9000
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[backend=biber]{biblatex}
+\addbibresource{Bib.bib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{defn}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{note}{Note}
+
+
+
+%number fields
+\newcommand\Nb {\mathbb{N}}
+\newcommand\Zb {\mathbb{Z}}
+\newcommand\Rb {\mathbb{R}}
+\newcommand\Cb {\mathbb{C}}
+\newcommand\Pb {\mathbb{P}}
+\newcommand\Tb {\mathbb{T}}
+\newcommand\Db {\mathbb{D}}
+\newcommand\Ti {\mathbb{I}}
+
+%EuScript letters
+\newcommand\CA {\EuScript{A}}
+\newcommand\CB {\EuScript{B}}
+\newcommand\CC {\EuScript{C}}
+\newcommand\CD {\EuScript{D}}
+\newcommand\CE {\EuScript{E}}
+\newcommand\CF {\EuScript{F}}
+\newcommand\CG {\EuScript{G}}
+\newcommand\CH {\EuScript{H}}
+\newcommand\CI {\EuScript{I}}
+\newcommand\CJ {\EuScript{J}}
+\newcommand\CK {\EuScript{K}}
+\newcommand\CL {\EuScript{L}}
+\newcommand\CM {\EuScript{M}}
+\newcommand\CN {\EuScript{N}}
+\newcommand\CO {\EuScript{O}}
+\newcommand\CP {\EuScript{P}}
+\newcommand\CQ {\EuScript{Q}}
+\newcommand\CR {\EuScript{R}}
+\newcommand\CS {\EuScript{S}}
+\newcommand\CT {\EuScript{T}}
+\newcommand\CU {\EuScript{U}}
+\newcommand\CV {\EuScript{V}}
+\newcommand\CW {\EuScript{W}}
+\newcommand\CX {\EuScript{X}}
+\newcommand\CY {\EuScript{Y}}
+\newcommand\CZ {\EuScript{Z}}
+
+% Frak letters
+\newcommand{\FA} {\mathfrak{A}}
+\newcommand{\FB} {\mathfrak{B}}
+\newcommand{\FC} {\mathfrak{C}}
+\newcommand{\FD} {\mathfrak{D}}
+\newcommand{\FE} {\mathfrak{E}}
+\newcommand{\FF} {\mathfrak{F}}
+\newcommand{\FG} {\mathfrak{G}}
+\newcommand{\FH} {\mathfrak{H}}
+\newcommand{\FI} {\mathfrak{I}}
+\newcommand{\FJ} {\mathfrak{J}}
+\newcommand{\FK} {\mathfrak{K}}
+\newcommand{\FL} {\mathfrak{L}}
+\newcommand{\FM} {\mathfrak{M}}
+\newcommand{\FN} {\mathfrak{N}}
+\newcommand{\FO} {\mathfrak{O}}
+\newcommand{\FP} {\mathfrak{P}}
+\newcommand{\FQ} {\mathfrak{Q}}
+\newcommand{\FR} {\mathfrak{R}}
+\newcommand{\FS} {\mathfrak{S}}
+\newcommand{\FT} {\mathfrak{T}}
+\newcommand{\FU} {\mathfrak{U}}
+\newcommand{\FV} {\mathfrak{V}}
+\newcommand{\FW} {\mathfrak{W}}
+\newcommand{\FX} {\mathfrak{X}}
+\newcommand{\FY} {\mathfrak{Y}}
+\newcommand{\FZ} {\mathfrak{Z}}
+
+\newcommand{\Cla} {\mathcal{A}}
+\newcommand{\Clb} {\mathcal{B}}
+\newcommand{\Clc} {\mathcal{C}}
+\newcommand{\Cld} {\mathcal{D}}
+\newcommand{\Cle} {\mathcal{E}}
+\newcommand{\Clf} {\mathcal{F}}
+\newcommand{\Clg} {\mathcal{G}}
+\newcommand{\Clh} {\mathcal{H}}
+\newcommand{\Cli} {\mathcal{I}}
+\newcommand{\Clj} {\mathcal{J}}
+\newcommand{\Clk} {\mathcal{K}}
+\newcommand{\Cll} {\mathcal{L}}
+\newcommand{\Clm} {\mathcal{M}}
+\newcommand{\Cln} {\mathcal{N}}
+\newcommand{\Clo} {\mathcal{O}}
+\newcommand{\Clp} {\mathcal{P}}
+\newcommand{\Clq} {\mathcal{Q}}
+\newcommand{\Clr} {\mathcal{R}}
+\newcommand{\Cls} {\mathcal{S}}
+\newcommand{\Clt} {\mathcal{T}}
+\newcommand{\Clu} {\mathcal{U}}
+\newcommand{\Clv} {\mathcal{V}}
+\newcommand{\Clw} {\mathcal{W}}
+\newcommand{\Clx} {\mathcal{X}}
+\newcommand{\Cly} {\mathcal{Y}}
+\newcommand{\Clz} {\mathcal{Z}}
+
+
+
+
+
+
+
+
+\DeclareMathOperator{\Lat}{Lat}
+\DeclareMathOperator{\Alg}{Alg}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\title{Abelian Kadison--Singer algebras}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\begin{abstract}
+We study abelian Kadison--Singer algebras on complex Hilbert spaces: For $n \geq 3$, the full complex matrix algebra $M_n(\Cb)$ contains no abelian KS-algebras; For a separable infinite-dimensional Hilbert space $\CH$, $\Clb(\CH)$ contains non-trivial abelian KS-algebras, which can be explicitly constructed via reflexive double triangle lattices.
+\end{abstract}
+
+\section*{Introduction}
+Throughtout the paper, we assume $\CH$ is a complex Hilbert space, and let $\Clb(\CH)$ be the algebra of bounded linear operators on $\CH$, and $\Clp(\CH)$ be the set of projections in $\Clb(\CH)$. We also identify $P \in \Clp(\CH)$ with the closed subsapce $P \CH$.
+
+For a family $\Cls$ of operators and a family $\Cll$ of closed linear subspaces of $H$, let 
+\begin{align*}
+ \Lat\Cls &= \{P \in \Clp(\CH) : (I-P)TP = 0, \forall T\in\Cls\},\\
+ \Alg\Cll &= \{T\in \Clb(\CH): (I-P) TP  = 0, \forall L \in \Cll \}.
+\end{align*}
+A lattice $\Cll$ and an algebra $\Cla$ are reflexive if, respectively, 
+\begin{align*}
+    \Cll = \Lat \Alg \Cll \qquad \text{and} \qquad \Cla = \Alg \Lat \Cla. 
+\end{align*}
+The diagonal of an subalgebra $\Cla$ of $\Clb(\CH)$ is
+\begin{align*}
+ \diag \Cla = \Cla^* \cap \Cla.      
+\end{align*}
+
+
+In 2010, the notion of Kadison--Singer algebras was introduced by Ge and Yuan to synthesize ideas from triangular operator algebras, reflexive algebras, and von Neumann algebras \cite{GY1}.
+
+\begin{defn}[\cite{GY1}]
+A subalgebra $\Cla \subseteq \Clb(\CH)$ is a \emph{Kadison--Singer algebra} (or \emph{KS-algebra}) if it is reflexive and maximal with respect to inclusion among reflexive algebras sharing the same diagonal. Explicitly, if $\Clb \subseteq \Clb(\CH)$ is any reflexive subalgebra satisfying
+\begin{align*}
+       \Cla \subseteq \Clb \quad \text{and}\quad \diag(\Clb)=\diag(\Cla) 
+\end{align*}
+then $\Clb = \Cla$.
+\end{defn}
+
+In \cite{Yuan14}, Wu and Yuan initiated the study of abelian KS-algebras and posed the question of whether examples exist beyond the known one-parameter family in $M_2(\Cb)$:
+\begin{align*}
+  \left\{
+    \begin{pmatrix}
+      a & t(b-a) \\
+      0 & b
+    \end{pmatrix}
+    : a, b \in \Cb
+  \right\}, \quad t > 0.
+\end{align*}
+They proved that, for $n \ge 3$, an abelian KS-algebra in $M_n(\Cb)$ contains no non-trivial idempotents, and consequently must be of the form $\Cb I + \Clj$, where $I$ is the identity matrix and $\Clj$ is a nilpotent ideal \cite[Corollaries~2.3--2.4]{Yuan14}. Using this characterization, they ruled out the existence of such algebras generated by a single matrix. 
+
+
+This project continues the investigation of abelian KS-algebras. 
+
+We obtained this result with the assistance of ChatGPT. Normally, we would not post an unpolished manuscript, but in these chaotic times, we have little choice but to put our findings on the public record—an epitaph for old-school mathematics. Today, research increasingly feels like praying to a slot machine, a dynamic that only wears down those who want to think quietly and hastens the decline of the field.
+
+The present document is a preliminary working draft summarizing our current results and does not constitute a finished manuscript. Proofs of the results will be added and revised continuously.
+
+
+
+\section{Non-existence of abelian KS-algebras in $M_n(\Cb)$ for $n \ge 3$}
+       
+
+For an unital subalgebra $\Cla$ of $\Clb(\CH)$ and $\xi \in \CH$, let
+\begin{align*}
+ \Cla \xi := \Span \{A \xi : A \in \Cla\},
+\end{align*}
+and let $\overline{\Cla\xi}$ denote its closure in $\CH$. In particular, $\overline{\Cla \xi} = \Cla \xi$ whenever $\dim \CH < \infty$.\\
+
+The following description of $\Alg \Lat \Cla$ is well-known. We include the proof for the sake of completeness.
+
+\begin{lemma}\label{lem:local_ref}
+Let $\Cla$ be a unital subalgebra of $\Clb(\CH)$ and $T \in \Clb(\CH)$. Then 
+\begin{align*}
+  T \in \Alg \Lat \Cla
+\end{align*}
+if and only if 
+\begin{align*}
+  T \xi \in \overline{\Cla \xi} \quad \text{for all } \xi \in \CH.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For any $\xi \in \CH$, the closed subspace $\overline{\Cla \xi}$ is invariant under $\Cla$, so it belongs to $\Lat \Cla$. Consequently, if $T \in \Alg \Lat \Cla$, then $\overline{\Cla \xi}$ is invariant under $T$. Because $\Cla$ is unital, $\xi \in \overline{\Cla \xi}$, which implies $T\xi \in \overline{\Cla \xi}$.
+
+Conversely, assume that $T\xi \in \overline{\Cla \xi}$ for every $\xi \in \CH$. Let $\CH_0 \in \Lat \Cla$ and choose any $\beta \in \CH_0$. Since $\CH_0$ is invariant under $\Cla$, we have $\overline{\Cla \beta} \subseteq \CH_0$. Thus,
+\begin{align*}
+  T\beta \in \overline{\Cla \beta} \subseteq \CH_0,
+\end{align*}
+which shows that $\CH_0$ is invariant under $T$. Thus $T \in \Alg \Lat \Cla$.
+\end{proof}
+
+
+
+\begin{lemma}\label{lem:con_cut}
+Suppose that $\Cla = \Cb I + \Clj \subseteq M_n(\Cb)$, $n \geq 2$, is a commutative reflexive algebra, where $\Clj$ is an ideal of $\Cla$ satisfying $\Clj^m = \{0\}$ for some integer $m \ge 1$. Define the subspace
+\begin{align*}
+  \CK := \Span \{A \xi : A \in \Clj, \, \xi \in \Cb^n\} \subseteq \Cb^n.
+\end{align*}
+Let $P \in M_n(\Cb)$ be the orthogonal projection onto $\CK$. Treating $P \Cla P$ as a unital subalgebra of $P M_n(\Cb) P$, we have
+\begin{align*}
+  \Alg\Lat(P \Cla P) \subseteq (P \Cla P)' \cap P M_n(\Cb) P
+\end{align*}
+and
+\begin{align*}
+  (\Lat P \Cla P)' \cap P M_n(\Cb) P = \Cb P.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+It is clear that $\CK$ is an invariant subspace of $\Cla$. Let $T \in \Alg\Lat(P \Cla P)$. For every $J  \in \Clj$ and $\xi \in \Cb^n$, $J \xi \in \CK$. By Lemma \ref{lem:local_ref},
+\begin{align*}
+ TJ \xi \in P\Cla P J \xi = \Cla J \xi \subseteq \Cla \xi, \qquad \forall \xi \in \Cb^n.
+\end{align*}
+Then Lemma \ref{lem:local_ref} implies that $TJ \in \Cla$. For every $A \in \Cla$, we have
+\begin{align*}
+ \bigl(TPAP- PAPT\bigr)J \xi = (TJA- ATJ)\xi=0, \qquad \forall \xi \in \Cb^n.
+\end{align*}
+Therefore $T \in (P \Cla P)' \cap P M_n(\Cb) P$. 
+
+We now verify that $(\Lat P\Cla P)' \cap P M_n(\Cb) P = \Cb P$. Let $Q \in (\Lat P\Cla P)' \cap P M_n(\Cb) P$ be a projection. It suffices to show that $Q = 0$ or $Q = P$. The discusssion above ensures that $Q \in (P \Cla P)' \cap P M_n(\Cb) P$.
+
+Assume that both $Q$ and $P - Q$ are nonzero. Then
+\begin{align*}
+  Q, P-Q \in \Lat \Cla.
+\end{align*} 
+We claim that for every nonzero $E \in \Lat(P\Cla P)$, there exists a nonzero vector $\beta \in E \Cb^n$ such that $\Clj \beta = \{0\}$. Indeed, let $k \ge 0$ be the integer such that 
+\begin{align*}
+  \Clj^k E \neq \{0\} \quad \text{and} \quad \Clj^{k+1} E = \{0\},
+\end{align*}
+with the convention that $\Clj^0 E = E$. Any nonzero vector $\beta \in \Clj^k E \Cb^n$ then satisfies the desired condtions. 
+
+By the above claim, there exist nonzero vectors $\beta_1 \in Q \Cb^n$ and $\beta_2 \in (P - Q) \Cb^n$ such that 
+\begin{align*}
+ \Clj \beta_1 = \{0\}, \qquad \Clj \beta_2 = \{0\}.  
+\end{align*}
+The one-dimensional subspace $\Cb(\beta_1 + \beta_2)$ is invariant under $\Cla$ because
+\begin{align*}
+  \Clj (\beta_1 + \beta_2) = \Clj \beta_1 + \Clj \beta_2 = \{0\}.
+\end{align*}
+However, this contradicts the assumption that $Q \in \Alg \Lat(P \Cla P)$, since
+\begin{align*}
+  Q(\beta_1 + \beta_2) = \beta_1 \notin \Cb(\beta_1 + \beta_2).
+\end{align*}
+We thus conclude that $Q = 0$ or $Q = P$.
+\end{proof}
+
+\begin{lemma}\label{lem:nil_not_KS}
+Under the notation and assumptions of Lemma~\ref{lem:con_cut}, $\Cla$ is not a KS-algebra.
+\end{lemma}
+
+\begin{proof}
+If $\Clj = \{0\}$, let
+\begin{align*}
+   F = \frac{1}{n} \sum_{i,j} E_{ij},
+\end{align*}
+and define
+\begin{align*}
+  \Cll := \{E_{11}, E_{11} + E_{22}, \ldots, E_{11} + \cdots + E_{nn}, F\},
+\end{align*}
+where $\{E_{in}\}_{ij}$ are the canonical mattrix units of $M_n(\Cb)$. Then $\Alg \Cll$ is a reflexive algebra strictly containing $\mathbb{C} I$ with
+\begin{align*}
+(\Alg \Cll)^* \cap \Alg \Cll = \mathbb{C} I.
+\end{align*}
+In particular, $\Cla = \Cb I$ is not a KS-algebra.
+
+Assume now that $\Clj \neq \{0\}$ and $\Cla$ is a KS-algebra. Note that $\CK \neq \Cb^n$. Then $I-P \neq 0$. Since $\Cla = \Cb I + \Clj$, $P \notin \Cla$. By Lemma \ref{lem:local_ref}, there exists a nonzero vector $\xi \in \Cb^n$ such that
+\begin{align*}
+  P \xi \notin \Cla \xi.
+\end{align*}
+In particular, $P \xi \neq 0$ and $(I-P) \xi \neq 0$ since $0, \xi \in \Cla \xi$. Let $Q$ be the projection onto $\Cla \xi$ and 
+\begin{align*}
+ \Cll :=\{E \leq P: E \in \Lat(P \Cla P) \} \cup \{P +  F:  F \leq I-P\} \cup \{Q\}.
+\end{align*}
+Since $P\CH = \Clj \CH$, $\Cll \subseteq \Lat \Cla$.
+
+We claim that $\Cll' = \Cb I$. Indeed, let $T \in \Cll'$. By Lemma~\ref{lem:con_cut}, there exist $a, b \in \Cb$ such that 
+\begin{align*}
+  T = aI + bP.
+\end{align*}
+Since $PQ \neq QP$, we conclude that $T = aI$. Therefore
+\begin{align*}
+  \Cla^* \cap \Cla = \Cb I = (\Alg \Cll)^* \cap \Alg \Cll.
+\end{align*}
+
+
+It remains to show that 
+\begin{align*}
+  \Cla \subsetneq \Alg(\Cll),
+\end{align*}
+which in particular implies that $\Cla$ is not a KS-algebra. Let $B \in M_n(\Cb)$ satisfy
+\begin{align*}
+  B = PB(I-P), \quad \text{and} \quad B(I-P) \xi = P\xi.
+\end{align*}
+Then $B + (I-P)$ is an idempotent. Since 
+\begin{align*}
+  [B + (I-P)] \Clj = [B + (I-P)] P\Clj = \{0\},
+\end{align*}
+we have 
+\begin{align*}
+  [B + (I-P)] \Cla \xi = [B + (I-P)] (\Cb \xi + \Clj \xi) = [B + (I-P)] \Cb \xi \subseteq \Cla \xi,
+\end{align*}
+for the fixed vector $\xi$ chosen above. It is also straightforward to verify that 
+\begin{align*}
+  \{E \le P : E \in \Lat(P\Cla P)\} \cup \{P + F : F \le I-P\} \subseteq \Lat [B + (I-P)].
+\end{align*}
+Therefore, $B + (I-P) \in \Alg \Cll$. It is clear that the idempotent $B + (I-P)$ does not belong to $\Cla = \Cb I + \Clj$. This completes the proof of the lemma.
+\end{proof}
+
+\begin{theorem} \label{thm:no_ab_KS_3}
+For $n \ge 3$, there exists no abelian Kadison--Singer algebra in $M_n(\Cb)$.
+\end{theorem}
+
+\begin{proof}
+ Assume that $\Cla \subseteq M_n(\Cb)$ is an abelian KS-algebra. By \cite[Corollary~2.4]{Yuan14}, $\Cla = \Cb I + \Clj$, where $\Clj$ is an abelian algebra consisting entirely of nilpotent matrices. Since commuting complex matrices admit a common eigenvector, we may assume, up to unitary equivalence, that every element in $\Clj$ is strictly upper triangular. In particular, $\Clj^n = \{0\}$. By Lemma~\ref{lem:nil_not_KS}, this yields a contradiction, which proves that no abelian KS-algebra exists in $M_n(\Cb)$, $n \geq 3$.      
+\end{proof}
+
+
+\begin{note}
+This part follows~\cite{Yuan26}. A cleaner proof is available, which we will incorporate shortly.
+\end{note}
+
+
+\section{Abelian KS-algebras obtained from reflexive double triangles}
+       
+A double triangle lattice of projections on a Hilbert space $\CH$ is a five-element lattice $\mathcal{D}=\{0,E_1,E_2,E_3,I\}$ consisting of three nontrivial orthogonal projections $E_1, E_2, E_3$ such that
+\begin{align*}
+  E_i \wedge E_j = 0, \qquad E_i \vee E_j = I, \qquad i \neq j.
+\end{align*}
+In \cite[\S9]{Halmos}, Halmos proved that every double triangle lattice on a finite-dimensional Hilbert space is non-reflexive, and raised the question of whether a double triangle lattice can be reflexive.
+
+While searching for abelian KS-algebras in $\Clb(\CH)$, we obtained the following result, which also provides a reflexive double triangle lattice on a separable infinite-dimensional Hilbert space. The explicit construction depends on the recent construction of an operator without nontrivial invariant subspaces by Claude~\cite{Claude}.
+
+
+\begin{theorem}\label{thm:main}
+Every separable infinite-dimensional complex Hilbert space $H$ admits a reflexive double triangle $\mathcal D=\{0,E_1,E_2,E_3,I\}$ such that $\Alg\mathcal D$ is a KS-algebra.
+\end{theorem}
+
+Further details will be added soon.
+
+
+\printbibliography
+\end{document}
