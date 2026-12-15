@@ -10,5 +10,5 @@ This repository documents ongoing research into the structure, and classificatio
 
 3. **Existence in Infinite Dimensions:**
    For a separable infinite-dimensional Hilbert space $\mathcal{H}$, $\mathcal{B}(\mathcal{H})$ contains **non-trivial abelian KS-algebras**. These can be explicitly constructed via reflexive double triangle lattices.
-   # Construction Strategy
+   #### Construction Strategy
    We construct a reflexive double triangle through successive finite-dimensional enlargements. Four subspace tests, involving two coordinate axes and two graphs, enforce commutativity on a single atom, which suffices because every preserving operator is determined by its restriction to that atom. Simultaneously, we join cyclic nilpotent blocks and propagate lower bounds on matrix coefficients to ensure that no additional invariant subspaces arise in the limit. The resulting full preserving algebra is an abelian Kadison–Singer algebra with scalar diagonal. Finally, we realize the three atoms as graphs $G(0)$, $G(D)$, and $G(B)$, where $D$ is a fixed dyadic operator and $\|B\|$ is arbitrarily small.
