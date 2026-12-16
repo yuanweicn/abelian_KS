@@ -8,7 +8,14 @@ This repository documents ongoing research into the structure, and classificatio
    For $n \geq 3$, the full complex matrix algebra $M_n(\mathbb{C})$ contains **no abelian KS-algebras**.
    I will revised the proof.
 
-3. **Existence in Infinite Dimensions:**
+2. **Existence in Infinite Dimensions:**
    For a separable infinite-dimensional Hilbert space $\mathcal{H}$, $\mathcal{B}(\mathcal{H})$ contains **non-trivial abelian KS-algebras**. These can be explicitly constructed via reflexive double triangle lattices.
+   2.1 The abelian KS-algebra can be shown to be singly generated.
    #### Construction Strategy
-   We construct a reflexive double triangle through successive finite-dimensional enlargements. Four subspace tests, involving two coordinate axes and two graphs, enforce commutativity on a single atom, which suffices because every preserving operator is determined by its restriction to that atom. Simultaneously, we join cyclic nilpotent blocks and propagate lower bounds on matrix coefficients to ensure that no additional invariant subspaces arise in the limit. The resulting full preserving algebra is an abelian Kadison–Singer algebra with scalar diagonal. Finally, we realize the three atoms as graphs $G(0)$, $G(D)$, and $G(B)$, where $D$ is a fixed dyadic operator and $\|B\|$ is arbitrarily small.
+   Arrange six copies of $\mathbb{C}[z]/(z^d)$ in the off-diagonal positions of a $3\times3$ array. Successive isometric embeddings preserve rows and dual columns while the extended shifts converge in norm to an operator $T$. Joining cyclic nilpotent blocks allows a single polynomial to approximate independently prescribed multipliers divisible by $z^2$. Two additional coordinates per block control the constant and linear coefficients. Polynomial orbit estimates ensure that the three limiting rows are precisely the nontrivial closed invariant subspaces of $T$, yielding a double triangle lattice. Four finite tests force commutativity, and strong polynomial approximation establishes
+
+$$
+\overline{\mathbb{C}[T]}^{\mathrm{WOT}}
+=\operatorname{Alg}\operatorname{Lat}T,
+$$
+giving a singly generated abelian Kadison–Singer algebra.
